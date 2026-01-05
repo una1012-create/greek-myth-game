@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>希臘神話配對遊戲</title>
+  <style>
+    body {
+      font-family: "Noto Serif TC", serif;
+      background: #f4f1ec;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #3b3b3b;
+    }
+    .game {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .column {
+      width: 220px;
+    }
+    .item {
+      background: #fff;
+      border: 2px solid #c9b27c;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .item:hover {
+      background: #f0e6d2;
+    }
+    .matched {
+      background: #c8e6c9;
+      border-color: #4caf50;
+      cursor: default;
+    }
+    .selected {
+      background: #ffe0b2;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏛️ 希臘神話配對遊戲</h1>
+<p>請點擊一位神祇，再選擇他所代表的神職</p>
+
+<div class="game">
+  <div class="column" id="gods">
+    <div class="item" data-match="sun">阿波羅 Apollo</div>
+    <div class="item" data-match="wisdom">雅典娜 Athena</div>
+    <div class="item" data-match="sea">波賽頓 Poseidon</div>
+    <div class="item" data-match="war">阿瑞斯 Ares</div>
+    <div class="item" data-match="underworld">黑帝斯 Hades</div>
+  </div>
+
+  <div class="column" id="domains">
+    <div class="item" data-match="war">戰爭之神</div>
+    <div class="item" data-match="underworld">冥界之神</div>
+    <div class="item" data-match="sun">太陽與音樂之神</div>
+    <div class="item" data-match="sea">海洋之神</div>
+    <div class="item" data-match="wisdom">智慧與戰略之神</div>
+  </div>
+</div>
+
+<div id="message"></div>
+
+<script>
+  let selectedGod = null;
+  let matchedCount = 0;
+
+  const gods = document.querySelectorAll("#gods .item");
+  const domains = document.querySelectorAll("#domains .item");
+  const message = document.getElementById("message");
+
+  gods.forEach(god => {
+    god.addEventListener("click", () => {
+      if (god.classList.contains("matched")) return;
+      gods.forEach(g => g.classList.remove("selected"));
+      selectedGod = god;
+      god.classList.add("selected");
+    });
+  });
+
+  domains.forEach(domain => {
+    domain.addEventListener("click", () => {
+      if (!selectedGod || domain.classList.contains("matched")) return;
+
+      if (domain.dataset.match === selectedGod.dataset.match) {
+        domain.classList.add("matched");
+        selectedGod.classList.add("matched");
+        message.textContent = "✔ 配對正確！";
+        matchedCount++;
+        if (matchedCount === gods.length) {
+          message.textContent = "🎉 恭喜！你已完成所有配對！";
+        }
+      } else {
+        message.textContent = "✖ 配對錯誤，請再試一次";
+      }
+
+      selectedGod.classList.remove("selected");
+      selectedGod = null;
+    });
+  });
+</script>
+
+</body>
+</html>
