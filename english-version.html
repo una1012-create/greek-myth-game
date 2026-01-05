@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Greek Mythology Matching Game</title>
+  <style>
+    body {
+      font-family: "Arial", serif;
+      background: #f4f1ec;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #3b3b3b;
+    }
+    .game {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+    .column {
+      width: 220px;
+    }
+    .item {
+      background: #fff;
+      border: 2px solid #c9b27c;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .item:hover {
+      background: #f0e6d2;
+    }
+    .matched {
+      background: #c8e6c9;
+      border-color: #4caf50;
+      cursor: default;
+    }
+    .selected {
+      background: #ffe0b2;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 18px;
+      height: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🏛️ Greek Mythology Matching Game</h1>
+<p>Click a god, then choose the domain they represent.</p>
+
+<div class="game">
+  <div class="column" id="gods">
+    <div class="item" data-match="sun">Apollo</div>
+    <div class="item" data-match="wisdom">Athena</div>
+    <div class="item" data-match="sea">Poseidon</div>
+    <div class="item" data-match="war">Ares</div>
+    <div class="item" data-match="underworld">Hades</div>
+  </div>
+
+  <div class="column" id="domains">
+    <div class="item" data-match="war">God of War</div>
+    <div class="item" data-match="underworld">God of the Underworld</div>
+    <div class="item" data-match="sun">God of Sun and Music</div>
+    <div class="item" data-match="sea">God of the Sea</div>
+    <div class="item" data-match="wisdom">Goddess of Wisdom and Strategy</div>
+  </div>
+</div>
+
+<div id="message"></div>
+
+<script>
+  let selectedGod = null;
+  let matchedCount = 0;
+
+  const gods = document.querySelectorAll("#gods .item");
+  const domains = document.querySelectorAll("#domains .item");
+  const message = document.getElementById("message");
+
+  gods.forEach(god => {
+    god.addEventListener("click", () => {
+      if (god.classList.contains("matched")) return;
+      gods.forEach(g => g.classList.remove("selected"));
+      selectedGod = god;
+      god.classList.add("selected");
+    });
+  });
+
+  domains.forEach(domain => {
+    domain.addEventListener("click", () => {
+      if (!selectedGod || domain.classList.contains("matched")) return;
+
+      if (domain.dataset.match === selectedGod.dataset.match) {
+        domain.classList.add("matched");
+        selectedGod.classList.add("matched");
+        message.textContent = "✔ Correct!";
+        matchedCount++;
+        if (matchedCount === gods.length) {
+          message.textContent = "🎉 Congratulations! You matched all the gods!";
+        }
+      } else {
+        message.textContent = "✖ Incorrect, try again!";
+      }
+
+      selectedGod.classList.remove("selected");
+      selectedGod = null;
+    });
+  });
+</script>
+
+</body>
+</html>
